@@ -1,0 +1,8 @@
+To open Django Admininistrative (Database): 
+http://127.0.0.1:8000/admin/
+
+To add new user to the database:
+python manage.py createsuperuser
+
+To syncronise database:
+python manage.py migrate

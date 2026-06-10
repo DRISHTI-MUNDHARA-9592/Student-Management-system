@@ -1,0 +1,10 @@
+# Python bytecode files
+*.py[cod]
+
+#Python Cache Files
+__pycache__/
+
+# Django migration files
+StudentPortal/migrations/
+StudentPortal/__pycache__/
+

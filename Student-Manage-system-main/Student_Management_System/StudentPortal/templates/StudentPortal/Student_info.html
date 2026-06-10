@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Information</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'student_info.css' %}">
+  <!-- Include Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <!-- Optional: Include FontAwesome for icons (used in the template) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+</head>
+<body>
+  <div class="container mt-5">
+    <h1 class="text-center mb-4">Student Management System</h1>
+    <div class="row">
+      <!-- Profile Picture and Basic Info Column -->
+      {% if students %}
+        {% for student in students %}
+          <div class="col-md-3 border-right">
+            <div class="d-flex flex-column align-items-center text-center p-3 py-5">
+              <img class="rounded-circle mt-5" width="150px" src="https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg">
+              <span class="font-weight-bold" style="margin-bottom: 10px">{{ student.First_Name }} {{ student.Middle_Name }} {{ student.Last_Name }}</span>
+              <span class="text-black-50">{{ student.Student_ID }}</span>
+              <span class="text-black-50">Class: {{ student.Class }}</span>
+              <span class="text-black-50">Division: {{ student.Current_Division }}</span>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+      <!-- Search Form and Student Information Column -->
+      <div class="col-md-9">
+        <div class="p-3 py-5">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="text-right">Enter Student Information</h4>
+          </div>
+          <!-- Search Form -->
+          <form method="get" class="mb-4">
+            <div class="form-group">
+              <label for="Student_ID">Enter Student ID:</label>
+              <input type="text" id="Student_ID" name="Student_ID" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+          <!-- Student Information -->
+          <div id="studentInfo" class="student-info">
+            {% if students %}
+
+              <!-- Student Details -->
+              <h2 class="mb-2">Student Details</h2>
+              {% for student in students %}
+                <p>
+                  <strong>First Name:</strong>
+                  <span style="margin-right: 20px;">{{ student.First_Name }}</span>
+                  
+                  <strong>Middle Name:</strong>
+                  <span style="margin-right: 20px;">{{ student.Middle_Name }}</span>
+                  
+                  <strong>Last Name:</strong>
+                  <span style="margin-right: 20px;">{{ student.Last_Name }}</span> 
+                </p>
+                <div class="row">
+                  <div class="col-md-6">
+                    <p><strong>Gender:</strong> {{ student.Gender }}</p>
+                    <p><strong>Religion:</strong> {{ student.Religion }}</p>
+                    <p><strong>Child Caste Category:</strong> {{ student.Child_Caste_Category }}</p>
+                  </div>
+                  <div class="col-md-6">
+                    <p><strong>DOB:</strong> {{ student.DOB }}</p>
+                    <p><strong>Medium of Study:</strong> {{ student.Medium_of_Study }}</p>
+                    <p><strong>Child Sub Caste:</strong> {{ student.Child_Sub_Caste }}</p>
+                  </div>
+                </div>
+
+                <!-- Family Details -->
+                <h2 class="mb-2">Family Details</h2>
+                <div class="row">
+                  <div class="col-md-6">
+                    <p><strong>Father's Name:</strong> {{ student.Fathers_Name }}</p>
+                    <p><strong>Father's Occupation:</strong> {{ student.Occupation_of_Father }}</p>
+                    <p><strong>Occupation Description:</strong> {{ student.Father_Occupation_Description }}</p>
+                    <p><strong>Father's Education:</strong> {{ student.Education_of_Father }}</p>
+                    <p><strong>Community:</strong> {{ student.Community }}</p>
+                    <p><strong>Father Expired:</strong> {{ student.Father_Expired }}</p>
+                    <p><strong>Monthly Family Income:</strong> {{ student.Monthly_Family_Income }}</p>
+
+                  </div>
+                  <div class="col-md-6">
+                    <p><strong>Mother's Name:</strong> {{ student.Mothers_Name }}</p>
+                    <p><strong>Mother's Occupation:</strong> {{ student.Occupation_of_Mother }}</p>
+                    <p><strong>Occupation Description:</strong> {{ student.Mother_Occupation_Description }}</p>
+                    <p><strong>Mother's Education:</strong> {{ student.Education_of_Mother}}</p>
+                    <p><strong>Mother Tongue Language :</strong> {{ student.Mother_Tongue}}</p>
+                    <p><strong>Number of Family Members:</strong> {{ student.Number_of_Family_Members }}</p>
+                    <p><strong>Native Place:</strong> {{ student.Native_Place }}</p>
+                  </div>
+                </div>
+
+                <!-- Contact Details -->
+                <h2 class="mb-2">Contact Details</h2>
+                <div class="row">
+                  <div class="col-md-6">
+                    <p><strong>Mobile Number:</strong> {{ student.Phone }}</p>
+                    <p><strong>Email Address:</strong> {{ student.Email }}</p>
+                  </div>
+                  <div class="col-md-6">
+                    <p><strong>Permanent Address:</strong> {{ student.Address }}</p>
+                    <p><strong>Location:</strong> {{ student.Location }}</p>
+                  </div>
+                </div>
+              {% endfor %}
+            {% else %}
+              <p class="text-danger">No student found with this registration number.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Include Bootstrap JS and Popper.js -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

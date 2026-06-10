@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Anantrao Pawar English Medium School</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+    <!-- Include Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="bg-success text-white p-3">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="mb-0">Student Management System</h1>
+                <nav>
+                    <!--<a href="view_students" class="btn btn-dark">Student Info</a>-->
+                    <a href="student-report" class="btn btn-dark">Student Report</a>
+                    <a href="student-info" class="btn btn-dark">Personal Info</a>
+                    <a href="data-entry" class="btn btn-dark">Data Entry</a>
+                    <a href="student-operations" class="btn btn-dark">Student Operations</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <div class="container mt-5">
+        <div class="text-center">
+            <h2>Welcome to the Anantrao Pawar English Medium School Student Portal</h2>
+            <p class="lead">Manage student information, records, and more with ease.</p>
+        </div>
+    </div>
+
+    <!-- Search Bar Section -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <form action="{% url 'student_info' %}" method="get" class="input-group">
+                    <input type="text" name="Student_ID" class="form-control" placeholder="Search for students...">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include Bootstrap JS and jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

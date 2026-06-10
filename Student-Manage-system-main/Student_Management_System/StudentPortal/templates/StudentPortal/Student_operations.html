@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Operations</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'student_info.css' %}">
+  <!-- Include Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <!-- Optional: Include FontAwesome for icons (used in the template) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+  <style>
+    .container {
+      margin-top: 30px;
+    }
+    table {
+      margin-top: 20px;
+    }
+    th, td {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <h1 class="text-center mb-4">Student Operations</h1>
+    <div class="row">
+      <!-- Buttons for Operations -->
+      <div class="col-md-12 text-center">
+        <a href="#" class="btn btn-primary" onclick="showTable()">Read Student</a>
+        <a href="#" class="btn btn-secondary">Edit Student</a>
+        <a href="#" class="btn btn-danger">Drop Student</a>
+      </div>
+    </div>
+
+    <!-- Data Display Section -->
+    <div class="mt-5" id="dataSection" style="display: none;">
+      <h2 class="text-center">Student Data</h2>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <!-- Display column headers dynamically -->
+            {% if students %}
+              {% for header in students.0.keys %}
+                <th>{{ header }}</th>
+              {% endfor %}
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Display student data dynamically -->
+          {% if students %}
+            {% for student in students %}
+              <tr>
+                {% for value in student.values %}
+                  <td>{{ value }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr><td colspan="100%">No data available.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Include Bootstrap JS and Popper.js -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script>
+    function showTable() {
+      document.getElementById('dataSection').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
